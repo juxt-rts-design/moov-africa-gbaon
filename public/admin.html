@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#12332a">
+  <title>Administration</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/admin.css">
+</head>
+<body>
+  <form id="login" hidden>
+    <span class="badge" data-icon="lock"></span>
+    <h1>Administration</h1>
+    <label for="password">Mot de passe</label>
+    <input id="password" type="password" autocomplete="current-password" required>
+    <button class="primary">Se connecter</button>
+    <p id="error" class="error" role="alert"></p>
+  </form>
+
+  <div id="panel" hidden>
+    <header class="bar">
+      <button id="burger" data-icon="menu" aria-label="Menu" aria-controls="sidebar" aria-expanded="false"></button>
+      <div class="title">
+        <h1 id="view-title">Tous les visiteurs</h1>
+        <time id="clock"></time>
+      </div>
+      <p id="live" class="live" role="status">Connexion</p>
+    </header>
+    <div class="layout">
+      <div id="scrim" class="scrim"></div>
+      <nav id="sidebar" class="sidebar" aria-label="Menu principal">
+        <div id="filters">
+          <button data-filter="all" data-icon="user" title="Tous les visiteurs"><span>Tous les visiteurs</span> <b></b></button>
+          <button data-filter="mobile" data-icon="phone" title="Mobiles"><span>Mobiles</span> <b></b></button>
+          <button data-filter="computer" data-icon="laptop" title="Ordinateurs"><span>Ordinateurs</span> <b></b></button>
+          <button data-filter="alert" data-icon="alert" title="À vérifier"><span>À vérifier</span> <b></b></button>
+        </div>
+        <div class="foot">
+          <a href="/" target="_blank" data-icon="external" title="Voir le site client"><span>Voir le site client</span></a>
+          <button id="logout" data-icon="logout" title="Se déconnecter"><span>Se déconnecter</span></button>
+        </div>
+      </nav>
+      <section class="list" aria-label="Liste des visiteurs">
+        <label class="search" id="search-box" data-icon="search"><input id="search" type="search" placeholder="Modèle, IP, pays, navigateur" aria-label="Rechercher un visiteur"></label>
+        <div class="tools" id="tools">
+          <label><input type="checkbox" id="all"> <span id="all-label">Tout sélectionner</span></label>
+          <button id="remove" class="danger" data-icon="trash" hidden>Supprimer</button>
+        </div>
+        <ul id="visitors"></ul>
+      </section>
+      <main id="detail" tabindex="-1"></main>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+
+  <dialog id="confirm" aria-labelledby="confirm-title">
+    <span class="badge red" data-icon="trash"></span>
+    <h2 id="confirm-title"></h2>
+    <p id="confirm-text"></p>
+    <p id="confirm-error" class="error" role="alert"></p>
+    <div>
+      <button id="confirm-no">Annuler</button>
+      <button id="confirm-yes" class="danger solid">Supprimer</button>
+    </div>
+  </dialog>
+  <script src="/admin.js" type="module"></script>
+</body>
+</html>

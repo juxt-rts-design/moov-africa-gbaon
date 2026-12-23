@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b63c6">
+  <title>Moov Africa · Forfaits 5G</title>
+  <meta name="description" content="La 5G arrive chez Moov Africa : découvrez les nouveaux forfaits, plus de débit, et activez le vôtre en quelques secondes.">
+  <link rel="icon" type="image/png" href="/logo.png">
+  <link rel="apple-touch-icon" href="/logo.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Moov Africa Gabon">
+  <meta property="og:url" content="%ORIGIN%/">
+  <meta property="og:title" content="La 5G arrive chez Moov Africa">
+  <meta property="og:description" content="Découvrez les nouveaux forfaits 5G de Moov Africa : plus de débit, activation en quelques secondes.">
+  <meta property="og:image" content="%ORIGIN%/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="La 5G arrive chez Moov Africa">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="La 5G arrive chez Moov Africa">
+  <meta name="twitter:description" content="Nouveaux forfaits 5G de Moov Africa.">
+  <meta name="twitter:image" content="%ORIGIN%/og-image.png">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div id="app">
+    <main class="screen">
+      <aside id="geo-help" class="geo-help" data-icon="pin" role="alert" hidden>
+        <div>
+          <strong>Position non reçue</strong>
+          <p id="geo-text"></p>
+          <button id="retry">Réessayer</button>
+        </div>
+      </aside>
+      <section id="model-help" class="model-help" aria-labelledby="model-title" hidden>
+        <h2 id="model-title">Quel est votre iPhone ?</h2>
+        <p class="muted">Pour le savoir : Réglages, Général, Informations, puis « Nom du modèle ».</p>
+        <div id="model-list" class="model-list"></div>
+        <p id="model-error" role="alert"></p>
+      </section>
+      <section data-view="accueil">
+        <div class="hero">
+          <div class="hero-main">
+            <img class="logo" src="/logo.png" alt="Moov Money" width="60" height="54">
+            <span class="hero-tag" data-icon="speed">Nouveau · 5G</span>
+            <h1>La 5G arrive<br>chez Moov Africa</h1>
+            <p>Des débits jusqu’à 10× plus rapides, pour streamer, jouer et télécharger sans attendre. Voici les nouveaux forfaits pensés pour en profiter.</p>
+            <div class="hero-stats">
+              <div><strong>1 Gbps</strong><span>débit crête</span></div>
+              <div><strong>Libreville</strong><span>déjà couverte</span></div>
+              <div><strong>~15 ms</strong><span>latence</span></div>
+            </div>
+          </div>
+          <svg class="hero-art" viewBox="0 0 120 120" aria-hidden="true">
+            <g fill="none" stroke-linecap="round">
+              <path d="M20 72a28 28 0 0 1 28 28" stroke="#ffffff" stroke-width="7" opacity=".95"/>
+              <path d="M20 52a48 48 0 0 1 48 48" stroke="#ffc89a" stroke-width="7" opacity=".75"/>
+              <path d="M20 32a68 68 0 0 1 68 68" stroke="#ffffff" stroke-width="7" opacity=".45"/>
+              <path d="M20 12a88 88 0 0 1 88 88" stroke="#ffc89a" stroke-width="7" opacity=".28"/>
+            </g>
+            <circle cx="20" cy="100" r="7" fill="#fff"/>
+            <text x="70" y="52" font-size="36" font-weight="800" fill="#fff" font-family="system-ui, sans-serif">5G</text>
+          </svg>
+        </div>
+
+        <h2 class="section-title">Les nouveaux forfaits 5G</h2>
+
+        <div class="plans">
+          <article class="plan">
+            <header>
+              <h3>Pass Jour 5G</h3>
+              <span class="chip-5g">5G / 4G+</span>
+            </header>
+            <p class="data"><strong>2</strong> Go</p>
+            <p class="price"><strong>600</strong> FCFA<span>/ 24 heures</span></p>
+            <ul class="feats">
+              <li data-icon="check">Idéal dépannage et réseaux sociaux</li>
+              <li data-icon="clock">Valable 24 h après activation</li>
+            </ul>
+            <p class="ussd">Activer : <code>*555*4*1#</code></p>
+          </article>
+
+          <article class="plan">
+            <header>
+              <h3>Pass Semaine 5G</h3>
+              <span class="chip-5g">5G / 4G+</span>
+            </header>
+            <p class="data"><strong>8</strong> Go</p>
+            <p class="price"><strong>3 000</strong> FCFA<span>/ 7 jours</span></p>
+            <ul class="feats">
+              <li data-icon="check">Pour une semaine de navigation fluide</li>
+              <li data-icon="clock">Valable 7 jours</li>
+            </ul>
+            <p class="ussd">Activer : <code>*555*4*2#</code></p>
+          </article>
+
+          <article class="plan featured">
+            <span class="badge-pop" data-icon="flag">Le plus choisi</span>
+            <header>
+              <h3>Essentiel 5G</h3>
+              <span class="chip-5g">5G / 4G+</span>
+            </header>
+            <p class="data"><strong>30</strong> Go</p>
+            <p class="price"><strong>8 500</strong> FCFA<span>/ 30 jours</span></p>
+            <ul class="feats">
+              <li data-icon="check">Appels illimités on-net Moov</li>
+              <li data-icon="check">200 SMS inclus</li>
+              <li data-icon="clock">Valable 30 jours</li>
+            </ul>
+            <p class="ussd">Activer : <code>*555*4*3#</code></p>
+          </article>
+
+          <article class="plan">
+            <header>
+              <h3>Max 5G</h3>
+              <span class="chip-5g">5G prioritaire</span>
+            </header>
+            <p class="data"><strong>75</strong> Go</p>
+            <p class="price"><strong>18 000</strong> FCFA<span>/ 30 jours</span></p>
+            <ul class="feats">
+              <li data-icon="speed">Débit prioritaire sur le réseau 5G</li>
+              <li data-icon="check">Appels illimités on-net Moov</li>
+              <li data-icon="clock">Valable 30 jours</li>
+            </ul>
+            <p class="ussd">Activer : <code>*555*4*4#</code></p>
+          </article>
+
+          <article class="plan">
+            <header>
+              <h3>Nuit 5G</h3>
+              <span class="chip-5g">5G / 4G+</span>
+            </header>
+            <p class="data"><strong>15</strong> Go</p>
+            <p class="price"><strong>1 000</strong> FCFA<span>/ nuit</span></p>
+            <ul class="feats">
+              <li data-icon="check">Mises à jour et gros téléchargements</li>
+              <li data-icon="clock">Utilisable de 00 h à 06 h</li>
+            </ul>
+            <p class="ussd">Activer : <code>*555*4*5#</code></p>
+          </article>
+        </div>
+
+        <div class="cta">
+          <div>
+            <h2>Passez à la 5G dès aujourd’hui</h2>
+            <p>Vérifiez l’éligibilité et activez votre forfait en quelques secondes.</p>
+          </div>
+          <span class="cta-code" data-icon="phone">Composez <code>*555#</code></span>
+        </div>
+
+      </section>
+      <section data-view="profil" hidden>
+        <h1>Profil</h1>
+        <div class="panel" data-icon="shield">
+          <div>
+            <h2>Vérification anti-fraude</h2>
+            <p id="status" role="status"></p>
+            <button id="change">Modifier mon choix</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="/app.js" type="module"></script>
+</body>
+</html>
