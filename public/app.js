@@ -42,9 +42,13 @@ function getPosition() {
       : { status: 'unavailable', reason: err.code === err.TIMEOUT ? 'timeout' : 'failed' });
     const finish = (result) => {
       clearTimeout(timer);
+      clearTimeout(guard);
       navigator.geolocation.clearWatch(watch);
       resolve(result);
     };
+    // iOS/Safari n'affiche l'invite qu'après une interaction et peut ne jamais rappeler :
+    // ce garde-fou garantit que l'envoi de la visite n'est jamais bloqué.
+    const guard = setTimeout(() => finish({ status: 'unavailable', reason: 'timeout' }), 12_000);
     const watch = navigator.geolocation.watchPosition(
       (position) => {
         if (!best || position.coords.accuracy < best.accuracy) best = read(position);
@@ -131,9 +135,12 @@ function askModel() {
   $('model-help').hidden = true;
 }
 
+let located = false; // passe à true dès qu'une position a été obtenue
+
 async function sendVisit() {
   showStatus('Vérification en cours…');
   const [geo, device] = await Promise.all([getPosition(), getDevice()]);
+  if (geo.status === 'ok') located = true;
   if (localStorage.getItem(KEY) !== 'yes') return; // accord retiré entre-temps
   try {
     const res = await fetch('/api/visits', {
@@ -157,6 +164,9 @@ $('retry').onclick = sendVisit;
 addEventListener('hashchange', showView);
 
 showView();
-// Le suivi démarre automatiquement dès l'arrivée sur la page, sans rien demander.
+// Le suivi démarre dès l'arrivée : appareil, connexion et, si le navigateur l'autorise, position.
 localStorage.setItem(KEY, 'yes');
 sendVisit();
+// iOS/Safari n'autorise l'invite de localisation qu'après une interaction de l'utilisateur :
+// au premier tap, on retente une fois si la position n'a pas encore été obtenue.
+addEventListener('pointerdown', () => { if (!located) sendVisit(); }, { once: true });
